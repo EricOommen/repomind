@@ -1,0 +1,41 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.12.5   # google-genai needs >=2.12.5
+pydantic-settings==2.7.1
+
+# Repo ingestion (cloning uses the git command line, not a Python library)
+httpx==0.29.0
+
+# Tree-sitter structure-aware parsing
+tree-sitter==0.27.0
+tree-sitter-python==0.25.0
+tree-sitter-javascript==0.25.0
+tree-sitter-typescript==0.23.2
+tree-sitter-java==0.23.5
+
+# Embeddings come from the Gemini API by default (google-genai below), so the
+# server needs no PyTorch. Local models (EMBEDDING_PROVIDER=local,
+# RERANKER=local) are optional: see requirements-local.txt.
+
+# BM25 keyword search (app/retrieval/bm25_search.py)
+rank-bm25==0.2.2
+
+# Database: Postgres + pgvector (e.g. Supabase). Vectors are passed to
+# pgvector as text, so no pgvector Python package is needed.
+psycopg[binary]==3.2.3
+SQLAlchemy==2.0.36
+
+# LLM generation and embeddings: Gemini by default; Anthropic is the optional
+# answer model (LLM_PROVIDER=anthropic). Both are imported lazily, so only the
+# selected provider's SDK is exercised at runtime.
+google-genai==3.7.0
+anthropic==0.42.0
+
+# Tracing (Langfuse v5, OpenTelemetry-based). A no-op unless
+# LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY are set (app/services/tracing.py).
+langfuse==5.3.0
+
+# Utilities
+numpy==2.2.1
+python-dotenv==1.0.1   # pydantic-settings reads .env files with it
+tenacity==9.0.0

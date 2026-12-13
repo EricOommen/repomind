@@ -1,0 +1,58 @@
+[
+  {
+    "question": "Where is the GitHub URL validated during ingestion?",
+    "expected_files": [
+      "backend/app/ingestion/github_loader.py"
+    ],
+    "type": "conceptual"
+  },
+  {
+    "question": "How are Python files split into chunks using Tree-sitter?",
+    "expected_files": [
+      "backend/app/ingestion/treesitter_parser.py"
+    ],
+    "type": "conceptual"
+  },
+  {
+    "question": "How is Reciprocal Rank Fusion implemented?",
+    "expected_files": [
+      "backend/app/retrieval/hybrid_search.py"
+    ],
+    "type": "conceptual"
+  },
+  {
+    "question": "Which functions call ingest_repository?",
+    "expected_files": [
+      "backend/app/services/ingestion_worker.py"
+    ],
+    "type": "structural"
+  },
+  {
+    "question": "What does the query router do with a question about who calls a function?",
+    "expected_files": [
+      "backend/app/retrieval/query_router.py"
+    ],
+    "type": "conceptual"
+  },
+  {
+    "question": "How are code relationship edges resolved to real chunk ids?",
+    "expected_files": [
+      "backend/app/database/repository.py"
+    ],
+    "type": "conceptual"
+  },
+  {
+    "question": "What happens when the rate limit is exceeded?",
+    "expected_files": [
+      "backend/app/rate_limit.py"
+    ],
+    "type": "conceptual"
+  },
+  {
+    "question": "How is the final answer's citations list built from the LLM response?",
+    "expected_files": [
+      "backend/app/generation/llm.py"
+    ],
+    "type": "conceptual"
+  }
+]

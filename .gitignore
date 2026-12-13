@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.egg-info/
+.DS_Store
+node_modules/
+
+# Next.js frontend
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+frontend/.vercel/
+*.tsbuildinfo
+
+# Evaluation reports are generated artifacts, not source
+evaluation/reports/*.json
+# ...except the one you publish on purpose (evaluator --publish); it ships with the deployment
+!evaluation/reports/published.json
+
+# Ephemeral ingestion clone directory
+/tmp/repomind/

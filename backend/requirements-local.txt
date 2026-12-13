@@ -1,0 +1,11 @@
+# Optional local models: EMBEDDING_PROVIDER=local and/or RERANKER=local.
+# Useful for offline evaluation on your own machine (no API calls or rate
+# limits). Not needed on the server: together with PyTorch they use ~1 GB of
+# RAM, measured, which doesn't fit a 512 MB free hosting instance.
+#
+# Install PyTorch's CPU build first, or pip pulls the multi-GB CUDA build:
+#   pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+#   pip install -r requirements-local.txt
+-r requirements.txt
+torch==2.5.1
+sentence-transformers==3.3.1

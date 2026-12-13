@@ -1,0 +1,302 @@
+{
+  "repo_url": "https://github.com/pallets/itsdangerous",
+  "commit": "672971d",
+  "notes": "Expected files were checked by reading the source at this commit; structural answers come from grep over the source, not from RepoMind's own graph, so the graph is graded against independent ground truth. Types: identifier = names a symbol; conceptual = describes behaviour mostly without the code's names; structural = relationships (callers, inheritance, imports, members); overview.",
+  "questions": [
+    {
+      "question": "Where is derive_key defined?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is base64_decode implemented?",
+      "expected_files": [
+        "src/itsdangerous/encoding.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is the SignatureExpired exception defined?",
+      "expected_files": [
+        "src/itsdangerous/exc.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is TimestampSigner defined?",
+      "expected_files": [
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is _CompactJSON defined?",
+      "expected_files": [
+        "src/itsdangerous/_json.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is int_to_bytes implemented?",
+      "expected_files": [
+        "src/itsdangerous/encoding.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is HMACAlgorithm defined?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is the is_text_serializer helper defined?",
+      "expected_files": [
+        "src/itsdangerous/serializer.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is get_timestamp defined?",
+      "expected_files": [
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is load_payload implemented for URL-safe serializers?",
+      "expected_files": [
+        "src/itsdangerous/url_safe.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is iter_unsigners implemented?",
+      "expected_files": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "Where is loads_unsafe defined?",
+      "expected_files": [
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "identifier"
+    },
+    {
+      "question": "How is the signing key derived from the secret key and the salt?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How does the library check that a signature has not expired?",
+      "expected_files": [
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How are signatures compared safely so timing attacks don't work?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How does verification work when the secret key has been rotated and several keys exist?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "When does a payload get compressed before it is put in a URL?",
+      "expected_files": [
+        "src/itsdangerous/url_safe.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How is the time of signing stored inside a signed value?",
+      "expected_files": [
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "Which error is raised when a payload can't be decoded, and what does it keep about the original problem?",
+      "expected_files": [
+        "src/itsdangerous/exc.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How can I load data and still find out whether its signature was valid?",
+      "expected_files": [
+        "src/itsdangerous/serializer.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "Which hash function is used for signatures by default, and why is it loaded lazily?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How is text turned into bytes before signing?",
+      "expected_files": [
+        "src/itsdangerous/encoding.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How are integers packed into a short byte string for timestamps?",
+      "expected_files": [
+        "src/itsdangerous/encoding.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How does unsigning separate the value from its signature?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "What happens if a signed value has no separator in it?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How does the serializer fall back to other signers if the main one fails?",
+      "expected_files": [
+        "src/itsdangerous/serializer.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "How is JSON made compact before it gets signed?",
+      "expected_files": [
+        "src/itsdangerous/_json.py"
+      ],
+      "type": "conceptual"
+    },
+    {
+      "question": "Which functions in the library call want_bytes?",
+      "expected_files": [
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "Who calls derive_key?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "Where is base64_encode used?",
+      "expected_files": [
+        "src/itsdangerous/encoding.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/url_safe.py",
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "Which classes inherit from Serializer?",
+      "expected_files": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/url_safe.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "What does TimedSerializer extend?",
+      "expected_files": [
+        "src/itsdangerous/timed.py",
+        "src/itsdangerous/serializer.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "What does URLSafeTimedSerializer inherit from?",
+      "expected_files": [
+        "src/itsdangerous/url_safe.py",
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "Which classes inherit from BadSignature?",
+      "expected_files": [
+        "src/itsdangerous/exc.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "Which files import encoding?",
+      "expected_files": [
+        "src/itsdangerous/__init__.py",
+        "src/itsdangerous/signer.py",
+        "src/itsdangerous/url_safe.py",
+        "src/itsdangerous/serializer.py",
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "What does timed.py import?",
+      "expected_files": [
+        "src/itsdangerous/timed.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "What does url_safe.py import?",
+      "expected_files": [
+        "src/itsdangerous/url_safe.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "What methods does Signer have?",
+      "expected_files": [
+        "src/itsdangerous/signer.py"
+      ],
+      "type": "structural"
+    },
+    {
+      "question": "What does this library do?",
+      "expected_files": [
+        "README.md"
+      ],
+      "type": "overview"
+    },
+    {
+      "question": "Give me an overview of this project's architecture.",
+      "expected_files": [
+        "README.md"
+      ],
+      "type": "overview"
+    }
+  ]
+}

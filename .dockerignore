@@ -1,0 +1,22 @@
+# The backend image is built with the repo root as context (see
+# backend/Dockerfile). Keep secrets and unneeded files out of it.
+
+# Secrets: never bake API keys into an image. Keys are injected at runtime
+# (docker compose env_file locally, the Render dashboard in production).
+**/.env
+**/.env.*
+!**/.env.example
+
+# Not needed by the backend image
+frontend/
+evaluation/reports/*.json
+!evaluation/reports/published.json
+evaluation/datasets/
+docs/
+.git/
+**/__pycache__/
+**/*.pyc
+**/.venv/
+**/venv/
+**/node_modules/
+.DS_Store

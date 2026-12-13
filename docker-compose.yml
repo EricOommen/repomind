@@ -1,0 +1,59 @@
+# Local development stack: Postgres (with pgvector) + the FastAPI backend.
+#
+# The frontend is NOT included here — run it separately with `npm run dev`
+# inside frontend/, pointed at this backend via NEXT_PUBLIC_API_BASE. Keeping
+# it out of Compose keeps the Next.js dev server's hot-reload working
+# normally (bind-mounting node_modules across the container boundary is
+# more trouble than it's worth for a dev loop).
+#
+# Usage:
+#   cp backend/.env.example backend/.env   # fill in GEMINI_API_KEY at least
+#   docker compose up --build
+#   # backend now listening on http://localhost:8000
+#
+# Production (Render + Supabase) does NOT use this file — see
+# docs/deployment.md. This is for running the full stack on your own machine.
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: repomind
+      POSTGRES_PASSWORD: repomind
+      POSTGRES_DB: repomind
+    ports:
+      - "5432:5432"
+    volumes:
+      - repomind_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U repomind -d repomind"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+      args:
+        # LOCAL_MODELS=1 docker compose up --build  -> image with PyTorch and
+        # the local models, for EMBEDDING_PROVIDER=local / RERANKER=local.
+        LOCAL_MODELS: "${LOCAL_MODELS:-0}"
+    ports:
+      - "8000:8000"
+    # All keys and settings (GEMINI_API_KEY, LLM_PROVIDER, LLM_MODEL,
+    # GITHUB_TOKEN, LANGFUSE_*) come from backend/.env. Only DATABASE_URL is
+    # set here: entries in `environment` override env_file, which keeps the
+    # backend pointed at the Compose Postgres service even if backend/.env
+    # holds a Supabase URL. Don't add other keys here: an unset ${VAR:-}
+    # would override the real value from backend/.env with an empty string.
+    env_file:
+      - backend/.env
+    environment:
+      DATABASE_URL: postgresql://repomind:repomind@postgres:5432/repomind
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  repomind_pg_data:
